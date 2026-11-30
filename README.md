@@ -1,5 +1,7 @@
 # 安卓二维码虚拟摄像头原型
 
+功能地图：[docs/feature-map.json](docs/feature-map.json)
+
 **真机已通过关卡 1–4；round5 已观察到微信连接虚拟相机、识码与网页登录，round6 补齐交付帧内容自证。** 扫码预览的空控件树属于正常现象；验收证据、边界与恢复情况见 [RESULTS.md](RESULTS.md)。这是实验原型。
 
 ## 组成与依赖

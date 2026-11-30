@@ -1,0 +1,287 @@
+{
+  "project": "qrbridge",
+  "branch": "main",
+  "updated": "2026-12-01",
+  "features": [
+    {
+      "id": "QR-01",
+      "name": "在安卓虚拟屏打开扫一扫",
+      "aliases": [
+        "微信",
+        "支付宝",
+        "open --scan"
+      ],
+      "types": [
+        "cli",
+        "frontend"
+      ],
+      "entry": "bridge.py open → 微信或支付宝 → 扫一扫",
+      "expected": "在安卓虚拟屏里打开正确的扫码活动，微信授权页布局适合当前屏幕尺寸。",
+      "verify": "用自有测试手机和授权的扫码会话分别验微信冷启动、热启动及支付宝，核对虚拟屏顶层活动与页面布局。",
+      "status": "merged",
+      "verification": {
+        "state": "待验",
+        "commit": null,
+        "evidence": null,
+        "by": null,
+        "date": null
+      },
+      "refs": [
+        "https://github.com/szsip239/qrbridge/pull/5",
+        "https://github.com/szsip239/qrbridge/blob/02496d8/docs/agents/gotchas.md#L8"
+      ],
+      "bug_dates": {
+        "https://github.com/szsip239/qrbridge/pull/5": "2026-11-23",
+        "https://github.com/szsip239/qrbridge/blob/02496d8/docs/agents/gotchas.md#L8": "2026-11-24"
+      },
+      "sources": [
+        "bridge.py",
+        "src/BridgeHost.java",
+        "scenarios/"
+      ],
+      "tests": [
+        "tests/test_bridge.py"
+      ]
+    },
+    {
+      "id": "QR-02",
+      "name": "把电脑上的二维码图片送到手机扫码",
+      "aliases": [
+        "虚拟摄像头",
+        "送图"
+      ],
+      "types": [
+        "cli",
+        "data"
+      ],
+      "entry": "bridge.py image → 当前虚拟相机",
+      "expected": "目标 App 识别传入的测试二维码；过期时可替换图片。",
+      "verify": "自建探针用两张无业务副作用的已知码验 Camera1 与 Camera2，并核对交付帧和解码内容。",
+      "status": "merged",
+      "verification": {
+        "state": "待验",
+        "commit": null,
+        "evidence": null,
+        "by": null,
+        "date": null
+      },
+      "refs": [],
+      "sources": [
+        "bridge.py",
+        "src/BridgeHost.java",
+        "src/QrImage.java",
+        "src/ProbeActivity.java"
+      ],
+      "tests": [
+        "tests/test_bridge.py"
+      ]
+    },
+    {
+      "id": "QR-03",
+      "name": "从 DSH 取景框扫电脑屏幕上的码",
+      "aliases": [
+        "玻璃卡片",
+        "跨屏扫码"
+      ],
+      "types": [
+        "frontend"
+      ],
+      "entry": "DSH → 扫码卡 Widget Window → 将透明取景框移到测试码上",
+      "expected": "手机虚拟屏显示识码结果；切换显示器后，取景仍跟随小窗，拖动不卡顿。",
+      "verify": "在隔离开发桌面把小窗移到两块屏幕上的已知测试码，分别核对实际交付帧和扫码页反馈。",
+      "status": "deployed",
+      "verification": {
+        "state": "待验",
+        "commit": null,
+        "evidence": null,
+        "by": null,
+        "date": null
+      },
+      "refs": [
+        "https://github.com/szsip239/qrbridge/pull/2",
+        "https://github.com/szsip239/qrbridge/pull/5"
+      ],
+      "bug_dates": {
+        "https://github.com/szsip239/qrbridge/pull/5": "2026-11-23"
+      },
+      "sources": [
+        "dsh/native/glass-feed.swift",
+        "dsh/widget/assets/runtime.mjs",
+        "dsh/src/host.mjs"
+      ],
+      "tests": [
+        "dsh/tests/host-streams.test.mjs",
+        "dsh/tests/controller.test.mjs"
+      ]
+    },
+    {
+      "id": "QR-04",
+      "name": "展开扫码卡操作手机画面",
+      "aliases": [
+        "手机镜像",
+        "远程操作"
+      ],
+      "types": [
+        "frontend"
+      ],
+      "entry": "扫码卡封面 → 微信、支付宝、高德地图或工作",
+      "expected": "展开后可点按、滚动、返回和输入文字，支持跨设备复制粘贴；点结束可折回并关闭桥接。",
+      "verify": "在隔离小窗用测试页面核对展开和收起的动画、滚动、中文输入、双向复制与结束。",
+      "status": "deployed",
+      "verification": {
+        "state": "待验",
+        "commit": null,
+        "evidence": null,
+        "by": null,
+        "date": null
+      },
+      "refs": [
+        "https://github.com/szsip239/qrbridge/pull/3"
+      ],
+      "bug_dates": {
+        "https://github.com/szsip239/qrbridge/pull/3": "2026-11-18"
+      },
+      "sources": [
+        "dsh/widget/assets/input.mjs",
+        "dsh/widget/assets/runtime.mjs",
+        "src/ClipboardAccess.java"
+      ],
+      "tests": [
+        "dsh/tests/input.test.mjs",
+        "dsh/tests/controller.test.mjs",
+        "tests/test_clipboard_access.py"
+      ]
+    },
+    {
+      "id": "QR-05",
+      "name": "添加或更新 DSH 扫码卡",
+      "aliases": [
+        "无边框扫码卡",
+        "Widget"
+      ],
+      "types": [
+        "frontend",
+        "deploy"
+      ],
+      "entry": "DSH Widget Library → 扫码卡",
+      "expected": "新卡可加入并打开为置顶小窗；现有卡升级后保留位置，折起时显示无额外边框的封面。",
+      "verify": "在 dsh-dev 对比已有旧版本和新加卡片，核对版本、位置、浅深色外框及打开小窗。",
+      "status": "deployed",
+      "verification": {
+        "state": "待验",
+        "commit": null,
+        "evidence": null,
+        "by": null,
+        "date": null
+      },
+      "refs": [
+        "https://github.com/szsip239/qrbridge/pull/4"
+      ],
+      "bug_dates": {
+        "https://github.com/szsip239/qrbridge/pull/4": "2026-11-20"
+      },
+      "sources": [
+        "dsh/src/widget-library.mjs",
+        "dsh/widget/manifest.json",
+        "dsh/widget/index.html"
+      ],
+      "tests": [
+        "dsh/tests/widget-library.test.mjs"
+      ]
+    },
+    {
+      "id": "QR-06",
+      "name": "查询桥接状态并结束本轮",
+      "aliases": [
+        "status",
+        "down"
+      ],
+      "types": [
+        "cli"
+      ],
+      "entry": "bridge.py status 或 auto qr status；结束时用 bridge.py down",
+      "expected": "可查看虚拟屏和相机的运行状态，结束时留日志并移除该轮临时主机。",
+      "verify": "在专用测试机开始一次探针会话，核对运行及结束后状态，检查日志与该轮的连接资源。",
+      "status": "merged",
+      "verification": {
+        "state": "待验",
+        "commit": null,
+        "evidence": null,
+        "by": null,
+        "date": null
+      },
+      "refs": [],
+      "sources": [
+        "bridge.py",
+        "src/BridgeHost.java"
+      ],
+      "tests": [
+        "tests/test_bridge.py"
+      ]
+    },
+    {
+      "id": "QR-07",
+      "name": "从看板目录找到扫码卡的查询命令",
+      "aliases": [
+        "serviceCli",
+        "auto qr"
+      ],
+      "types": [
+        "cli",
+        "data"
+      ],
+      "entry": "获准调用方 → board.directory → qrbridge.scan",
+      "expected": "精确 Widget 版本附带运行位置及 auto qr、帮助命令；帮助中有 status。",
+      "verify": "在隔离 Host 读扫码卡的目录声明，核对套件版本、board_host 与返回的帮助入口。",
+      "status": "merged",
+      "verification": {
+        "state": "待验",
+        "commit": null,
+        "evidence": null,
+        "by": null,
+        "date": null
+      },
+      "refs": [
+        "https://github.com/szsip239/qrbridge/issues/6",
+        "https://github.com/szsip239/qrbridge/pull/7"
+      ],
+      "sources": [
+        "dsh/src/widget-library.mjs"
+      ],
+      "tests": [
+        "dsh/tests/widget-library.test.mjs"
+      ]
+    },
+    {
+      "id": "QR-08",
+      "name": "手机重启后恢复已配对的无线连接",
+      "aliases": [
+        "5555 唤醒"
+      ],
+      "types": [
+        "frontend",
+        "deploy"
+      ],
+      "entry": "自有安卓测试手机 → 5555 唤醒",
+      "expected": "重启解锁后在满足条件时提示恢复结果；用户可手动检查或启动已配置的连接。",
+      "verify": "按 wake/TEST_PLAN.md 用已配对的隔离测试机验重启解锁和手动检查，核对通知与连接结果。",
+      "status": "merged",
+      "verification": {
+        "state": "待验",
+        "commit": null,
+        "evidence": null,
+        "by": null,
+        "date": null
+      },
+      "refs": [],
+      "sources": [
+        "wake/README.md",
+        "wake/src/main/java/dev/qrbridge/wake/WakeFlow.java",
+        "wake/src/main/java/dev/qrbridge/wake/MainActivity.java"
+      ],
+      "tests": [
+        "wake/src/test/java/dev/qrbridge/wake/WakeFlowTest.java"
+      ]
+    }
+  ]
+}
