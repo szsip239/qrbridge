@@ -53,7 +53,14 @@ python3 bridge.py down .local/host.txt
     serial: 可选的 ADB 设备标识
 ```
 
-`cd dsh && npm pack` 生成安装包，在开发实例按 `dsh plugin --profile <名称> add <tgz>` 安装；稳定桌面只经 `dsh-deploy` 部署。测试：`cd dsh && npm test`。
+出包用 OpenKanban #374 固定提交中的 DSH 清单，在 QRBridge 仓库根目录执行：
+
+```sh
+git -C "$OPENKANBAN_CHECKOUT" show fe74d9a5c2905fae638536ecd5b9cc0c5a749cf3:scripts/host-release/dsh-0.3.0-rc.2.json > "$DSH_COHORT_MANIFEST"
+npm --prefix dsh run pack:dsh -- --output "$QRBRIDGE_OUTPUT"
+```
+
+先将 `DSH_COHORT_MANIFEST` 导出为清单文件的绝对路径，`QRBRIDGE_OUTPUT` 设为尚未创建的输出目录绝对路径。出包器从清单生成 SDK peer，保留原 Host peer，回读 tar 内的 manifest 并输出归档路径与 SHA-256。开发实例按 `dsh plugin --profile <名称> add <tgz>` 安装；稳定桌面只经 `dsh-deploy` 部署。测试用 `npm --prefix dsh test`。
 
 ## 构建与首次运行
 
